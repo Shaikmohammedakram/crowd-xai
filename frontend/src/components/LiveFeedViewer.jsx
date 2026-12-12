@@ -1,7 +1,8 @@
 import React from "react";
 import { useAlertContext } from "../context/AlertContext";
+import { getVideoStreamUrl } from "../services/api";
 
-function LiveFeedViewer({ cameraId }) {
+function LiveFeedViewer({ cameraId, isRunning = true }) {
     const { liveFrames } = useAlertContext();
 
     const rawFrame = liveFrames?.[cameraId];
@@ -10,6 +11,8 @@ function LiveFeedViewer({ cameraId }) {
         ? rawFrame.startsWith("data:image")
             ? rawFrame
             : `data:image/jpeg;base64,${rawFrame}`
+        : isRunning
+        ? getVideoStreamUrl(cameraId)
         : null;
     return (
         <div

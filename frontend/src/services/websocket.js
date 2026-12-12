@@ -1,8 +1,10 @@
 import { io } from "socket.io-client";
 
-const socket = io("http://localhost:5000/dashboard", {
+const socket = io("http://127.0.0.1:8000/dashboard", {
     autoConnect: false,
-    transports: ["polling", "websocket"],
+    reconnectionAttempts: 2,
+    timeout: 2000,
+    transports: ["websocket"],
 });
 
 socket.on("connect", () => {

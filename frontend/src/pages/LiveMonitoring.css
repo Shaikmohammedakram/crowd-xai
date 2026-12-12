@@ -1,5 +1,5 @@
 /* =========================================================
-   LIVE MONITORING BUTTON
+   LIVE MONITORING BUTTON (EDITORIAL LIGHT THEME)
    ========================================================= */
 
 .monitoring-refresh-button {
@@ -8,19 +8,20 @@
     justify-content: center;
     gap: 0.5rem;
 
-    min-height: 40px;
-    padding: 0.6rem 1rem;
+    min-height: 38px;
+    padding: 0.5rem 1rem;
 
-    border-radius: 9px;
-    border: 1px solid #343434;
+    border-radius: 8px;
+    border: 1px solid #010101;
 
-    background: #181818;
-    color: #e5e7eb;
+    background: #010101;
+    color: #FFFFFF;
 
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     font-weight: 650;
 
     cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 
     transition:
         background-color 0.2s ease,
@@ -31,14 +32,12 @@
 }
 
 .monitoring-refresh-button:hover:not(:disabled) {
-    background: #242424;
-    border-color: #454545;
-    color: #ffffff;
+    background: #262626;
+    border-color: #262626;
+    color: #FFFFFF;
 
     transform: translateY(-1px);
-
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .monitoring-refresh-button:active:not(:disabled) {

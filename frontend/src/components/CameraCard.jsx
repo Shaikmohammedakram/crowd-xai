@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useAlertContext } from "../context/AlertContext";
 import { getRiskColor } from "../services/risk";
+import { getWebSocketUrl } from "../services/api";
 import { Maximize2, Play, Square, Trash2 } from "lucide-react";
 import LiveFeedViewer from "./LiveFeedViewer";
 
@@ -13,11 +14,31 @@ export default function CameraCard({
     monitoringOnly = false,
 }) {
     const { dashboardData } = useAlertContext();
+    const [wsMetrics, setWsMetrics] = useState(null);
 
     const isRunning = camera.status === "running";
 
+    useEffect(() => {
+        if (!isRunning) {
+            setWsMetrics(null);
+            return;
+        }
+        const socket = new WebSocket(getWebSocketUrl(camera.camera_id));
+        socket.onmessage = (event) => {
+            try {
+                const payload = JSON.parse(event.data);
+                setWsMetrics(payload);
+            } catch {
+                // Ignore malformed telemetry frames
+            }
+        };
+        return () => {
+            socket.close();
+        };
+    }, [isRunning, camera.camera_id]);
+
     const metrics =
-        dashboardData?.[camera.camera_id] || null;
+        wsMetrics || dashboardData?.[camera.camera_id] || null;
 
     const peopleCount =
         metrics?.people_count ?? "--";
@@ -31,7 +52,7 @@ export default function CameraCard({
             : "--";
 
     const riskLevel =
-        metrics?.risk_level ?? "--";
+        metrics?.risk_category ?? metrics?.risk_level ?? "--";
     
 
     return (
@@ -78,24 +99,28 @@ export default function CameraCard({
                 <div
                     style={{
                         padding: "0.75rem",
-                        background: "#11161b",
-                        border: "1px solid #1f2937",
+                        background: "var(--elevated)",
+                        border: "1px solid var(--border)",
                         borderRadius: "8px",
                     }}
                 >
                     <div
                         style={{
-                            color: "#718096",
-                            fontSize: "0.75rem",
+                            color: "var(--text-secondary)",
+                            fontSize: "0.72rem",
+                            fontWeight: 700,
+                            letterSpacing: "0.04em"
                         }}
                     >
                         PEOPLE
                     </div>
 
                     <strong
+                        className="font-mono"
                         style={{
-                            color: "#fff",
-                            fontSize: "1.1rem",
+                            color: "#010101",
+                            fontSize: "1.2rem",
+                            fontWeight: 800
                         }}
                     >
                         {peopleCount}
@@ -105,15 +130,17 @@ export default function CameraCard({
                 <div
                     style={{
                         padding: "0.75rem",
-                        background: "#11161b",
-                        border: "1px solid #1f2937",
+                        background: "var(--elevated)",
+                        border: "1px solid var(--border)",
                         borderRadius: "8px",
                     }}
                 >
                     <div
                         style={{
-                            color: "#718096",
-                            fontSize: "0.75rem",
+                            color: "var(--text-secondary)",
+                            fontSize: "0.72rem",
+                            fontWeight: 700,
+                            letterSpacing: "0.04em"
                         }}
                     >
                         DENSITY
@@ -121,8 +148,9 @@ export default function CameraCard({
 
                     <strong
                         style={{
-                            color: "#fff",
+                            color: "#010101",
                             fontSize: "1.1rem",
+                            fontWeight: 800
                         }}
                     >
                         {densityLevel}
@@ -132,24 +160,28 @@ export default function CameraCard({
                 <div
                     style={{
                         padding: "0.75rem",
-                        background: "#11161b",
-                        border: "1px solid #1f2937",
+                        background: "var(--elevated)",
+                        border: "1px solid var(--border)",
                         borderRadius: "8px",
                     }}
                 >
                     <div
                         style={{
-                            color: "#718096",
-                            fontSize: "0.75rem",
+                            color: "var(--text-secondary)",
+                            fontSize: "0.72rem",
+                            fontWeight: 700,
+                            letterSpacing: "0.04em"
                         }}
                     >
                         MOTION
                     </div>
 
                     <strong
+                        className="font-mono"
                         style={{
-                            color: "#fff",
-                            fontSize: "1.1rem",
+                            color: "#010101",
+                            fontSize: "1.2rem",
+                            fontWeight: 800
                         }}
                     >
                         {motionScore}
@@ -159,15 +191,17 @@ export default function CameraCard({
                 <div
                     style={{
                         padding: "0.75rem",
-                        background: "#11161b",
-                        border: "1px solid #1f2937",
+                        background: "var(--elevated)",
+                        border: "1px solid var(--border)",
                         borderRadius: "8px",
                     }}
                 >
                     <div
                         style={{
-                            color: "#718096",
-                            fontSize: "0.75rem",
+                            color: "var(--text-secondary)",
+                            fontSize: "0.72rem",
+                            fontWeight: 700,
+                            letterSpacing: "0.04em"
                         }}
                     >
                         RISK
@@ -175,8 +209,9 @@ export default function CameraCard({
 
                     <strong
                         style={{
-                            color: riskLevel === "--" ? "#718096" : getRiskColor(riskLevel),
+                            color: riskLevel === "--" ? "var(--text-muted)" : getRiskColor(riskLevel),
                             fontSize: "1.1rem",
+                            fontWeight: 800
                         }}
                     >
                         {riskLevel}
@@ -193,6 +228,7 @@ export default function CameraCard({
             >
                 <LiveFeedViewer
                     cameraId={camera.camera_id}
+                    isRunning={isRunning}
                 />
             </div>
 

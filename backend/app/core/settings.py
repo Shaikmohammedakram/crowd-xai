@@ -14,8 +14,8 @@ import os
 # Base paths
 # ---------------------------------------------------------------
 
-# backend/app/core/settings.py -> go up 3 levels to reach backend/
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+PROJECT_ROOT = os.path.abspath(os.path.join(BASE_DIR, ".."))
 
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
 OUTPUT_FOLDER = os.path.join(BASE_DIR, "outputs")

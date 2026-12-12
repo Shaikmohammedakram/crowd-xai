@@ -245,11 +245,14 @@ export default function Analytics() {
                 item.motion_score ?? 0,
 
             risk:
-                item.risk_level === "HIGH RISK" ||
-                item.risk_level === "HIGH"
+                item.risk_level === "CRITICAL"
+                    ? 4
+                    : item.risk_level === "HIGH RISK" ||
+                      item.risk_level === "HIGH"
                     ? 3
                     : item.risk_level === "WARNING" ||
-                    item.risk_level === "MEDIUM"
+                      item.risk_level === "MODERATE" ||
+                      item.risk_level === "MEDIUM"
                     ? 2
                     : 1,
         }));

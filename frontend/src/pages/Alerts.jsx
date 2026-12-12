@@ -192,12 +192,18 @@ export default function Alerts() {
                 </div>
 
               <button
-                  className="btn-primary"
-                  style={{
-                      backgroundColor: "var(--panel-grey)",
-                      color: "var(--text-primary)",
-                  }}
                   onClick={handleAcknowledgeAll}
+                  style={{
+                      padding: "0.55rem 1.1rem",
+                      backgroundColor: "#010101",
+                      color: "#FFFFFF",
+                      border: "none",
+                      borderRadius: "8px",
+                      fontSize: "0.85rem",
+                      fontWeight: 700,
+                      cursor: "pointer",
+                      boxShadow: "0 2px 6px rgba(0,0,0,0.1)"
+                  }}
               >
                   Acknowledge All
               </button>
@@ -293,7 +299,7 @@ export default function Alerts() {
                                                     index !==
                                                     uniqueAlerts.length -
                                                         1
-                                                        ? "1px solid rgba(255,255,255,0.05)"
+                                                        ? "1px solid var(--border)"
                                                         : "none",
                                                 gap: "1.5rem",
                                             }}
@@ -301,12 +307,13 @@ export default function Alerts() {
                                             <div
                                                 style={{
                                                     padding:
-                                                        "1rem",
+                                                        "0.85rem",
                                                     backgroundColor:
                                                         type ===
                                                         "critical"
-                                                            ? "rgba(255,77,77,0.1)"
-                                                            : "rgba(255,255,255,0.05)",
+                                                            ? "rgba(234, 42, 16, 0.1)"
+                                                            : "var(--elevated)",
+                                                    border: "1px solid var(--border)",
                                                     borderRadius:
                                                         "50%",
                                                 }}
@@ -323,11 +330,12 @@ export default function Alerts() {
                                                     style={{
                                                         margin:
                                                             "0 0 0.5rem 0",
+                                                        fontWeight: 700,
                                                         color:
                                                             type ===
                                                             "critical"
-                                                                ? "var(--alert-red)"
-                                                                : "var(--text-primary)",
+                                                                ? "var(--red-accent)"
+                                                                : "#010101",
                                                     }}
                                                 >
                                                     {alert.message ||
@@ -424,10 +432,16 @@ export default function Alerts() {
                                             </div>
                                         ) : (
                                             <button
-                                                className="btn-primary"
                                                 style={{
-                                                    padding: "0.5rem 1rem",
-                                                    fontSize: "0.9rem",
+                                                    padding: "0.45rem 0.95rem",
+                                                    fontSize: "0.82rem",
+                                                    fontWeight: 600,
+                                                    backgroundColor: "#FFFFFF",
+                                                    border: "1px solid var(--border)",
+                                                    borderRadius: "8px",
+                                                    color: "#010101",
+                                                    cursor: "pointer",
+                                                    boxShadow: "0 1px 3px rgba(0,0,0,0.04)"
                                                 }}
                                                 disabled={acknowledging[alert.id]}
                                                 onClick={() =>

@@ -1,5 +1,6 @@
 # Node
 node_modules/
+frontend/node_modules/
 
 # Environment files
 .env
@@ -10,18 +11,34 @@ frontend/.env
 
 # Logs
 *.log
-# --------------------------
+
 # Python
-# --------------------------
 __pycache__/
+**/__pycache__/
 *.py[cod]
 *.pyo
 *.pyd
+.pytest_cache/
 
 # Virtual Environment
 .venv/
 venv/
 env/
+
+# Models & DB
+*.pt
+*.db
+*.db-wal
+*.db-shm
+crowd_monitoring.db
+uploads/
+outputs/
+backend/uploads/
+backend/outputs/
+
+# Build artifacts
+dist/
+frontend/dist/
 
 # OS
 .DS_Store

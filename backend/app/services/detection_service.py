@@ -1,5 +1,9 @@
 import time
 import cv2
+from app.core.torch_compat import ensure_torch_compat
+
+ensure_torch_compat()
+
 from ultralytics import YOLO
 
 

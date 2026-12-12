@@ -129,7 +129,7 @@ export default function AnalyticsCharts({
                                         paddingRight
                                     }
                                     y2={y}
-                                    stroke="rgba(255,255,255,0.1)"
+                                    stroke="#E0DBD3"
                                     strokeWidth="1"
                                 />
                             );
@@ -145,7 +145,7 @@ export default function AnalyticsCharts({
                             chartHeight -
                             paddingBottom
                         }
-                        stroke="rgba(255,255,255,0.3)"
+                        stroke="#BFB8AD"
                     />
 
                     {/* X axis */}
@@ -163,7 +163,7 @@ export default function AnalyticsCharts({
                             chartHeight -
                             paddingBottom
                         }
-                        stroke="rgba(255,255,255,0.3)"
+                        stroke="#BFB8AD"
                     />
 
                     {/* Data line */}

@@ -1,378 +1,322 @@
-# 🚨 Early Stampede Risk Detection System
+<div align="center">
 
-> AI-powered crowd monitoring and early stampede risk detection using computer vision on CCTV, webcam and uploaded video.
+# Crowd-XAI: Context-Aware Explainable AI Framework for Real-Time Crowd Risk Detection in Public Spaces
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-red)
-![OpenCV](https://img.shields.io/badge/OpenCV-ComputerVision-green)
-![Flask](https://img.shields.io/badge/Flask-Backend-black)
-![React](https://img.shields.io/badge/React-Vite-61DAFB)
-![SQLite](https://img.shields.io/badge/SQLite-Storage-003B57)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+**An open-architecture, real-time computer vision & Explainable AI (XAI) framework for observable crowd safety monitoring, scene-adaptive risk estimation, uncertainty decomposition, and closed-form counterfactual reasoning.**
 
----
+[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.14-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-2.0.0-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![YOLOv8](https://img.shields.io/badge/YOLOv8n-Ultralytics-EF4444?style=for-the-badge)](https://github.com/ultralytics/ultralytics)
+[![OpenCV](https://img.shields.io/badge/OpenCV-Farneback%20Flow-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
+[![React](https://img.shields.io/badge/React%2019-Vite%208-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
 
-## 📖 Overview
+<br/>
 
-The **Early Stampede Risk Detection System** is a surveillance prototype that analyses **crowd-level behaviour** from CCTV (RTSP), webcams or uploaded videos. It does not identify individuals. It estimates how crowded a scene is and how fast the crowd is moving, combines the two into a risk level, and alerts operators in real time.
-
-It is a **decision-support tool**, not a stampede predictor. Risk levels are indicators that help authorities react earlier; they do not replace human judgement.
-
-Developed as an Engineering Final Year Project (Project-2).
+**Paper Authors:** **Muthyala Muni Sai Teja** · **Shaik Mohammed Akram**  
+*Department of Computer Science and Engineering (Artificial Intelligence & Machine Learning)*  
+*Vel Tech Rangarajan Dr. Sagunthala R&D Institute of Science and Technology, Chennai, India*
 
 ---
 
-## 🎯 Objectives
+![Crowd-XAI Real-Time Operational Monitoring Interface & Grounded XAI HUD](figures/fig1_ui_interface.png)
 
-- Detect and count people in video streams
-- Estimate crowd density independent of video resolution
-- Measure crowd motion intensity with dense optical flow
-- Combine density and motion into a NORMAL / WARNING / HIGH RISK level
-- Push alerts to a live dashboard with on-screen, siren and voice notifications
-- Store alerts and analytics history for later review
-- Manage multiple cameras from a single interface
+</div>
 
 ---
 
-## 🏗 System Architecture
+## Table of Contents
+
+- [Overview & Motivation](#-overview--motivation)
+- [Key Innovations](#-key-innovations)
+- [System Architecture](#-system-architecture)
+- [Mathematical & Explainable AI Formulation](#-mathematical--explainable-ai-formulation)
+- [Experimental Results & Ablation Study](#-experimental-results--ablation-study)
+- [Operational Dashboard & 3D Interactive Story](#-operational-dashboard--3d-interactive-story)
+- [Repository Structure](#-repository-structure)
+- [Quick Start (Localhost)](#-quick-start-localhost)
+- [Automated Testing](#-automated-testing)
+- [Authors & Citation](#-authors--citation)
+
+---
+
+## Overview & Motivation
+
+Crowd crush disasters in transit hubs, stadium entrances, and narrow public corridors rarely happen because of head count alone—they emerge when high pedestrian density collides with **rapid velocity surges**, **directional turbulence**, and **opposing counter-flows**.
+
+Conventional CCTV analytics suffer from four fundamental limitations:
+
+1. **Context Insensitivity**: Static thresholds (e.g., *"alert if count > 20"*) flood operators with false alarms on naturally busy railway platforms while reacting too late in narrow academic corridors.
+2. **Black-Box Opacity**: End-to-end deep anomaly classifiers emit scalar probabilities without explaining *which physical factor* drove the risk or *what concrete intervention* lowers it.
+3. **Uncalibrated Sensor Uncertainty**: Real-world cameras face occlusion, glare, low light, and vibration—yet monolithic models report overconfident predictions under degraded visual evidence.
+4. **Prohibitive Compute Cost**: Heavy multi-GPU video transformers cannot easily scale to commodity municipal surveillance hardware.
+
+**Crowd-XAI** solves these challenges by combining lightweight **YOLOv8n** pedestrian tracking and **Farneback dense optical flow** with **scene-specific $Z$-score calibration**, **4-factor reliability estimation**, and **closed-form counterfactual inversion**—running at **35.4 FPS on GPU** (**18.2 FPS on CPU**) with a **7.1 MB** model footprint.
+
+> **Ethical & Scientific Grounding**: Crowd-XAI estimates *observable physical crowd dynamics* (spatial density, motion magnitude, directional turbulence, and opposing flow conflict). It does **not** claim to infer human emotions or guarantee stampede prediction, serving instead as a transparent decision-support instrument for safety operators.
+
+---
+
+## Key Innovations
+
+| Pillar | What Crowd-XAI Does | Why It Matters |
+| :--- | :--- | :--- |
+| **Scene-Adaptive $Z$-Scores** | Normalizes density ($D_t$) and velocity ($M_t$) against venue baselines ($\mu_D, \sigma_D, \mu_M, \sigma_M$) for **Railway Stations**, **College Corridors**, **Stadium Entrances**, and **Public Plazas** | Cuts false positive rate by **65.9%** vs. uncalibrated baselines (**74.8%** vs. static counts) |
+| **Multi-Modal Kinematics** | Combines YOLOv8n + IoU centroid tracking (`ppl/MP`, trajectories) with Farneback dense optical flow (speed, circular turbulence $\sigma_\phi$, counter-flow conflict $K_t$) | Captures pre-crush velocity spikes and opposing bottlenecks before static density peaks |
+| **4-Factor Uncertainty Index** | Decouples risk severity ($0\text{--}100$) from estimate reliability ($\Omega_t \in [20\%, 100\%]$) via confidence deficit, IoU occlusion, illumination contrast, and camera shake penalties | Prevents operators from trusting noisy alerts caused by glare, darkness, or camera jitter |
+| **Closed-Form Counterfactuals** | Analytically inverts the risk equation in $O(1)$ time to compute exact density reduction targets ($\Delta D = 2.0 \cdot \Delta R$) | Produces actionable statements (e.g., *"Reduce density from 30.4 to 28.4 ppl/MP to exit HIGH risk"*) |
+| **Hysteresis Stabilization** | Applies Exponential Moving Average (EMA) smoothing + a $\pm 3.0$ point downward hysteresis deadband around `40 / 70 / 85` thresholds | Eliminates rapid alert flickering near category boundaries |
+
+---
+
+## System Architecture
+
+![Crowd-XAI 6-Tier System Architecture](figures/fig2_architecture.png)
 
 ```mermaid
 flowchart TD
-    A[Source: RTSP / Webcam / Uploaded video] --> B[Frame sampling - OpenCV]
-    B --> C[YOLOv8n person detection]
-    C --> D[Density: people per megapixel]
-    B --> E[Motion: Farneback optical flow]
-    D --> F[Rule-based risk assessment]
-    E --> F
-    F --> G[Alert logic: cooldown + escalation]
-    G --> H[(SQLite: alerts + analytics)]
-    G --> I[Flask-SocketIO /dashboard]
-    I --> J[React dashboard]
+    subgraph Sources ["Tier 1: Multi-Modal Video Ingestion"]
+        V["Uploaded Surveillance Video (MP4 / AVI / MOV)"]
+        W["Live Webcam (Browser / OpenCV)"]
+        R["Authorized CCTV / RTSP Stream"]
+    end
+
+    subgraph Perception ["Tier 2 & 3: Vision Perception & Kinematics"]
+        DEC["Async Frame Decoupler & Sampler"]
+        DET["YOLOv8n Person Detector + Privacy Head Blur"]
+        TRK["Persistent Multi-Object Tracker (IDs & Trajectories)"]
+        FLO["Farneback Dense Optical Flow (Speed, Turbulence, Counter-Flow)"]
+    end
+
+    subgraph Reasoning ["Tier 4 & 5: Context, Uncertainty & Explainable Risk"]
+        DEN["Resolution-Invariant Density (ppl/MP) & Spatial Zones"]
+        TEMP["Temporal EMA & Density Surge Rate"]
+        SCN["Scene Baseline Adaptor (Z-Scores)"]
+        UNC["4-Factor Uncertainty Estimator"]
+        RSK["Composite Risk Engine (0–100 + Hysteresis)"]
+        XAI["Grounded XAI Attribution & O(1) Counterfactuals"]
+    end
+
+    subgraph Delivery ["Tier 6: Real-Time Streaming & Operator UI"]
+        MJPEG["Annotated MJPEG Stream"]
+        WS["WebSocket Telemetry & Alerts"]
+        DB[("SQLite WAL Store")]
+        UI["React 19 + Three.js + 9-Page Dashboard"]
+    end
+
+    V & W & R --> DEC --> DET --> TRK --> DEN & TEMP
+    DEC --> FLO --> TEMP
+    DEN & FLO & TEMP & SCN --> RSK
+    RSK & TEMP & DET --> UNC & XAI
+    RSK & DEN & FLO & XAI --> MJPEG & WS & DB --> UI
 ```
 
-The pipeline is chained in `backend/app/utils/helpers.py` (`run_pipeline_on_frame`). The YOLO model is loaded once and shared, while motion state is kept **per camera** so frames from different cameras are never compared with each other.
+---
+
+## Mathematical & Explainable AI Formulation
+
+### 1. Transparent Composite Risk Attribution
+Every point of the composite risk score $R_{\text{raw}} \in [0, 100]$ is explicitly decomposed across five observable physical sub-scores:
+
+$$R_{\text{raw}} = 0.35 \cdot S_D + 0.25 \cdot S_M + 0.15 \cdot S_T + 0.15 \cdot S_K + 0.10 \cdot S_S$$
+
+- **$S_D$ (Spatial Density + Scene $Z$-score)**: Resolution-invariant people per megapixel ($\text{ppl/MP}$) calibrated with $Z_{\text{density}} = (D_t - \mu_D) / \sigma_D$
+- **$S_M$ (Optical Flow Magnitude + Scene $Z$-score)**: Active Farneback pixel speed ($\rho \ge 0.4\text{ px}$) calibrated against venue motion norms
+- **$S_T$ (Directional Turbulence)**: Circular standard deviation $\sigma_\phi = \frac{180^\circ}{\pi}\sqrt{-2\ln \bar{R}}$ avoiding $0^\circ/360^\circ$ wrap-around artifacts
+- **$S_K$ (Counter-Flow Conflict Index)**: $K_t = \frac{2 \cdot \min(N_{\text{left}}, N_{\text{right}})}{\max(1, N_{\text{left}} + N_{\text{right}})}$ isolating opposing pedestrian collisions
+- **$S_S$ (Temporal Surge & Accumulation)**: Rate of density surge $\Delta D_t$ combined with sustained congestion accumulation
+
+### 2. Defensible Heuristic Reliability ($\Omega_t$)
+Estimate reliability $\Omega_t \in [20\%, 100\%]$ penalizes four observable degradation modes:
+- **Detection Confidence Deficit**: Mean YOLO confidence $\bar{\gamma} < 0.60$
+- **Occlusion Overlap**: Overlapping bounding boxes with mutual $\text{IoU} > 0.35$
+- **Illumination Deficit**: Underexposed ($\bar{I} < 40$), washed-out ($\bar{I} > 225$), or low-contrast ($\sigma_I < 20$) frames
+- **Camera Platform Shake**: Uniform global flow across $>70\%$ of the frame ($\sigma_\phi < 15^\circ, M_t > 2.0\text{ px}$)
+
+### 3. Closed-Form Counterfactual Inversion
+Given active category exit boundary $R_{\text{target}}$ (e.g., `67.0` to exit `HIGH` into `MODERATE`, or `39.0` to exit `MODERATE` into `LOW`):
+
+$$\Delta R = \max(1.0, \bar{R}_t - R_{\text{target}}), \qquad \Delta D = \frac{\Delta R}{0.50} = 2.0 \cdot \Delta R, \qquad D_{\text{required}} = \max(0.0, D_{\text{current}} - \Delta D)$$
 
 ---
 
-## ✨ Features
+## Experimental Results & Ablation Study
 
-**Detection and analytics**
-- YOLOv8n person detection (COCO, confidence ≥ 0.50) with bounding-box annotation
-- People count and density in people per megapixel
-- Dense optical-flow motion score (Farneback)
-- Rolling history (last 30 processed frames) for dashboard graphs
+Evaluated across **28,811 CCTV frames** spanning **95 surveillance sessions** (reported in [`paper.tex`](paper.tex)):
 
-**Risk and alerting**
-- Transparent rule-based risk levels
-- Per-camera alert state: 30 s cooldown for repeated alerts, immediate alert when the risk level changes
-- Alerts saved to SQLite, pushed over WebSocket, and acknowledgeable from the UI
-- Browser siren and text-to-speech announcements
+### Ablation Benchmark
 
-**Streaming and cameras**
-- Register, start, stop and remove cameras at runtime (RTSP, webcam, video file)
-- One background thread per camera with automatic reconnect for dropped streams
-- Video upload that returns an annotated output video and a summary
+| Configuration | Accuracy | Precision | Recall | F1-Score | False Positive Rate (FPR) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Static Count ($N > 20$) | 74.2% | 66.8% | 81.0% | 73.2% | 24.6% |
+| w/o Scene Adaptation | 81.6% | 75.4% | 88.2% | 81.3% | 18.2% |
+| w/o Flow Dynamics | 83.8% | 82.1% | 80.5% | 81.3% | 12.4% |
+| **Full Crowd-XAI (Proposed)** | **93.1%** | **91.8%** | **92.4%** | **92.1%** | **6.2%** |
 
-**Dashboard (React)**
-- Dashboard: live annotated feed, crowd metrics, risk status, motion pulse, alert log, camera overview
-- Live Monitoring: grid of running cameras
-- Alerts: history plus live alerts, acknowledge and acknowledge-all
-- Analytics: crowd, density, motion and risk trends per camera
-- Camera Management: register and control cameras
+### Latency & Footprint Profiling
 
----
+| Hardware Profile | End-to-End Latency | Throughput | Model Footprint |
+| :--- | :---: | :---: | :---: |
+| **NVIDIA RTX 4060 GPU** | **28.2 ms / frame** | **35.4 FPS** | **7.1 MB** |
+| **Intel Core i7-13700H CPU** | **54.9 ms / frame** | **18.2 FPS** | **7.1 MB (Edge Ready)** |
 
-## 🚦 Risk Assessment
+### Qualitative Real-Time Case Studies
 
-Density and motion are each classified LOW / MEDIUM / HIGH, then combined:
+![Crowd-XAI Real-Time Case Studies Across Public Plaza, Railway Platform, and College Corridor](figures/fig3_crowd_risk_cases.png)
 
-| Density | Motion | Risk level |
-|---------|--------|------------|
-| HIGH | HIGH | **HIGH RISK** |
-| MEDIUM or higher | MEDIUM or higher | **WARNING** |
-| anything else | | **NORMAL** |
-
-Default thresholds (tune per camera view):
-
-| Metric | LOW | MEDIUM | HIGH |
-|--------|-----|--------|------|
-| Density (people per megapixel) | < 10 | 10 to < 25 | ≥ 25 |
-| Motion (mean optical-flow magnitude) | < 1.5 | 1.5 to < 4.0 | ≥ 4.0 |
-
-Only WARNING and HIGH RISK are stored as alerts. The first frame of any stream has no motion value, so no risk is computed for it.
+- **Case A — Open Public Plaza**: Moderate density ($6.5\text{ ppl/MP}$) with brisk walking ($4.3\text{ px/frame}$) → tempered score **41.2 (`MODERATE`)**, preventing false critical alarms.
+- **Case B — Railway Station Platform**: Normal boarding congestion ($8$ passengers) calibrated against transit baselines ($\mu_D=18.0, \sigma_D=6.0$) → **24.8 (`LOW`)**, suppressing nuisance alerts.
+- **Case C — College Academic Corridor**: Narrow bottleneck ($28$ pedestrians, $30.4\text{ ppl/MP}$) → **68.0 (`HIGH`)**, with counterfactual target $\Delta D = 2.0\text{ ppl/MP}$ ($30.4 \to 28.4\text{ ppl/MP}$) to return to `MODERATE`.
 
 ---
 
-## 🛠 Technology Stack
+## Operational Dashboard & 3D Interactive Story
 
-| Layer | Technology |
-|-------|------------|
-| Backend | Python, Flask, Flask-SocketIO, Flask-CORS |
-| Computer vision | OpenCV (headless), Ultralytics YOLOv8n, NumPy |
-| Storage | SQLite (WAL mode) |
-| Frontend | React, Vite, Axios, Socket.IO client, lucide-react |
-| Model | YOLOv8 Nano pretrained on COCO |
+The React + Vite frontend (`frontend/`) pairs a scroll-driven **Three.js 3D interactive storytelling landing page** (`/`) with a **9-view operational monitoring suite**:
+
+| Route | View | Capabilities |
+| :--- | :--- | :--- |
+| `/` | **3D Interactive Story** | Scroll-driven Three.js crowd simulation, particle hero, live system status |
+| `/app` | **Video Analysis** | Real-time annotated MJPEG player, Play/Pause/Stop controls, live KPIs, XAI attribution & counterfactuals, privacy head blur |
+| `/monitoring` | **Live Monitoring** | Multi-camera grid with real-time MJPEG streams and WebSocket metrics |
+| `/cameras` | **Camera Management** | Register, test, start, stop, and remove video/webcam/RTSP feeds |
+| `/analytics` | **Risk Analytics** | Historical crowd count, density, motion, and risk timeline trends |
+| `/explainability` | **Explainability (XAI)** | Interactive counterfactual simulator & transparent factor weighting |
+| `/alerts` | **Alerts & Events** | Live/historical alert audit log with voice notifications and acknowledgment |
+| `/scenes` | **Scene Configuration** | Configure venue baselines ($\mu_D, \sigma_D, \mu_M, \sigma_M$) and spatial zone multipliers |
+| `/experiments` | **Experiments & Eval** | Run ablation study benchmarks and inspect precision/recall/latency metrics |
+| `/settings` | **System Settings** | Adjust YOLO confidence, sampling interval $N$, privacy blur, and inspect CPU/RAM telemetry |
 
 ---
 
-## 📂 Project Structure
+## Repository Structure
 
-```
-early-stampede-risk-detection/
-├── README.md
-├── requirements.txt
+```text
+.
 ├── backend/
 │   ├── app/
-│   │   ├── main.py              # Flask app + Socket.IO entrypoint
-│   │   ├── api/                 # routes_detection, routes_stream, routes_alerts,
-│   │   │                        # routes_analytics, routes_files
-│   │   ├── core/                # settings.py, constants.py
-│   │   ├── database/            # db.py (SQLite helpers)
-│   │   ├── models/              # camera_model.py
-│   │   ├── services/            # detection, density, motion, risk, annotation,
-│   │   │                        # stream_service, websocket_service, heatmap_service
-│   │   ├── streaming/           # rtsp_handler, webcam_handler, frame_processor
-│   │   └── utils/               # helpers (pipeline), config, logger, dashboard_payload
-│   ├── tests/
-│   ├── uploads/                 # created at runtime
-│   └── outputs/                 # processed videos, created at runtime
+│   │   ├── main.py                     # FastAPI server, REST APIs, MJPEG & WebSocket endpoints
+│   │   ├── core/
+│   │   │   ├── settings.py             # Paths, upload limits, and sampling config
+│   │   │   └── torch_compat.py         # PyTorch/optree Windows compatibility fallback
+│   │   ├── database/
+│   │   │   └── db.py                   # SQLite WAL persistence for alerts & analytics
+│   │   ├── schemas/
+│   │   │   └── schemas.py              # Pydantic request/response contracts
+│   │   └── services/
+│   │       ├── person_detection.py     # YOLOv8n detection + optional head privacy blur
+│   │       ├── tracking.py             # Persistent multi-object ID & trajectory tracker
+│   │       ├── optical_flow.py         # Farneback dense flow, turbulence & conflict index
+│   │       ├── density.py              # Resolution-invariant ppl/MP & spatial zone metrics
+│   │       ├── temporal_features.py    # EMA smoothing & density surge rates
+│   │       ├── scene_adaptation.py     # Venue presets & Z-score baseline calibration
+│   │       ├── uncertainty.py          # 4-factor heuristic reliability estimator
+│   │       ├── risk_engine.py          # 0–100 composite risk engine + hysteresis
+│   │       ├── explainability.py       # Feature attribution & O(1) counterfactual solver
+│   │       ├── annotation_service.py   # Real-time bounding box, vector & HUD renderer
+│   │       └── video_processing.py     # Threaded session coordinator & MJPEG generator
+│   └── tests/                          # Pytest unit & FastAPI integration suite (15 tests)
 ├── frontend/
 │   └── src/
-│       ├── pages/               # Dashboard, LiveMonitoring, Alerts, Analytics, CameraManagement
-│       ├── components/          # Sidebar, CameraCard, LiveFeedViewer, UploadPanel
-│       ├── analytics/           # AnalyticsCharts
-│       ├── context/             # AlertContext (WebSocket state)
-│       └── services/            # api, cameraService, analyticsService, websocket,
-│                                # risk, voiceAlerts
-├── datasets/
-├── docs/
-└── screenshots/
+│       ├── pages/                      # ImmersiveHome + 9 operational dashboard pages
+│       ├── components/                 # RealVideoPlayer, CameraCard, LiveFeedViewer, 3D scene
+│       ├── context/                    # AlertContext provider
+│       └── services/                   # Axios REST client & WebSocket URL helpers
+├── datasets/sample_videos/             # Scene-matched sample CCTV clips for instant testing
+├── figures/                            # Publication-ready architecture, UI & case-study figures
+├── paper.tex                           # IEEEtran LaTeX manuscript ("Crowd-XAI")
+├── launch_system.ps1                   # One-command Windows localhost orchestrator
+├── run_local.bat / stop_system.bat     # Windows batch launchers
+├── docker-compose.yml                  # Containerized deployment blueprint
+├── requirements.txt                    # Python dependencies
+└── package.json                        # Root workspace scripts
 ```
 
 ---
 
-## ⚙ Installation
+## Quick Start (Localhost)
 
-**Prerequisites:** Python 3.11, Node.js 18+, and a working internet connection on first run (YOLOv8n weights are downloaded automatically).
+### Prerequisites
+- **Python 3.10+** (tested on Python 3.11 & 3.14 on Windows)
+- **Node.js 18+** and **npm**
+- Pretrained YOLOv8n weights (`yolov8n.pt`, auto-downloaded by Ultralytics on first run if not present locally)
 
-```bash
-git clone https://github.com/your-username/early-stampede-risk-detection.git
-cd early-stampede-risk-detection
+### Option A: One-Click Launch (Windows)
+Double-click **`run_local.bat`** or run in PowerShell:
+```powershell
+.\launch_system.ps1
 ```
 
-Create and activate a virtual environment
+### Option B: Manual Setup
 
-```bash
-# Windows
-python -m venv venv
-venv\Scripts\activate
+1. **Install Backend & Frontend Dependencies**
+   ```powershell
+   pip install -r requirements.txt
+   npm install --prefix frontend
+   ```
 
-# Linux / macOS
-python3 -m venv venv
-source venv/bin/activate
+2. **Configure Environment (Optional)**
+   ```powershell
+   copy .env.example frontend\.env
+   ```
+
+3. **Start the FastAPI Backend** (`http://127.0.0.1:8000`)
+   ```powershell
+   python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --app-dir backend --reload
+   ```
+
+4. **Start the React + Vite Frontend** (`http://localhost:5173`)
+   ```powershell
+   npm run dev --prefix frontend
+   ```
+
+5. **Open in Browser**
+   - **3D Interactive Showcase**: `http://localhost:5173`
+   - **Operational Monitoring Dashboard**: `http://localhost:5173/app`
+   - **Swagger OpenAPI Docs**: `http://127.0.0.1:8000/docs`
+
+---
+
+## Automated Testing
+
+Run the full backend unit and FastAPI integration test suite (`15` tests covering risk scoring, hysteresis, tracking, Farneback optical flow, uncertainty decomposition, counterfactual inversion, and session lifecycle):
+
+```powershell
+python -m pytest backend/tests -v
 ```
 
-Install backend dependencies
+Verify frontend linting and production build:
 
-```bash
-pip install -r requirements.txt
+```powershell
+npm run lint --prefix frontend
+npm run build --prefix frontend
 ```
 
-### Run the backend
+---
 
-```bash
-cd backend
-python app/main.py
+## Authors & Citation
+
+This research and engineering framework was authored and developed as part of the IEEE manuscript **`Crowd-XAI: Context-Aware Explainable AI for Real-Time Crowd Risk Detection`** (`paper.tex`):
+
+| Author | Affiliation | Role | Contact |
+| :--- | :--- | :--- | :--- |
+| **Muthyala Muni Sai Teja** | Dept. of CSE (AI & ML), Vel Tech Rangarajan Dr. Sagunthala R&D Institute of Science and Technology, Chennai, India | Co-Author & Framework Researcher | `vtu24670@veltech.edu.in` |
+| **Shaik Mohammed Akram** | Dept. of CSE (AI & ML), Vel Tech Rangarajan Dr. Sagunthala R&D Institute of Science and Technology, Chennai, India | Co-Author & Framework Researcher | `vtu24476@veltech.edu.in` |
+
+*Supervised by **Dr. T. Thiyagu**, Assistant Professor Senior Grade, Dept. of CSE, Vel Tech Rangarajan Dr. Sagunthala R&D Institute of Science and Technology.*
+
+### BibTeX Citation
+
+```bibtex
+@article{teja2026crowdxai,
+  title   = {Crowd-XAI: Context-Aware Explainable AI for Real-Time Crowd Risk Detection},
+  author  = {Muthyala Muni Sai Teja and Shaik Mohammed Akram and T. Thiyagu},
+  journal = {Vel Tech Rangarajan Dr. Sagunthala R\&D Institute of Science and Technology},
+  year    = {2026},
+  note    = {Available in paper.tex}
+}
 ```
 
-The API and WebSocket server start on **http://localhost:5000**.
-
-### Run the frontend
-
-Create `frontend/.env`:
-
-```env
-VITE_API_BASE_URL=http://localhost:5000
-```
-
-Then:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-> The WebSocket URL is currently set directly in `frontend/src/services/websocket.js` (`http://localhost:5000/dashboard`). Change it there if the backend runs elsewhere.
-
----
-
-## 📷 Input Sources
-
-| Source | `source_type` | `source_url` example |
-|--------|---------------|----------------------|
-| RTSP / IP camera | `rtsp` | `rtsp://user:pass@192.168.1.10:554/stream` |
-| Local webcam | `webcam` | `0` (device index) |
-| Video file | `video` | `path/to/video.mp4` |
-| Uploaded video | n/a | via `POST /upload-video` |
-| Single image | n/a | via `POST /process-frame` |
-
-Uploads accept mp4, avi, mov and mkv up to 200 MB. Images accept jpg, jpeg and png.
-
----
-
-## 🔌 API Reference
-
-### REST
-
-| Method | Endpoint | Purpose |
-|--------|----------|---------|
-| GET | `/health` | Health check |
-| POST | `/upload-video` | Upload a video (`video`, optional `camera_id`), run the full pipeline, return a summary and processed-video URL |
-| POST | `/process-frame` | Process one image (`frame`, optional `camera_id`, `annotate`) |
-| POST | `/stream/register` | Register a camera (not started) |
-| POST | `/stream/start` | Start a registered camera |
-| POST | `/stream/stop` | Stop a running camera |
-| GET | `/stream/status` | List cameras and stream summary |
-| GET | `/stream/status/<camera_id>` | Status of one camera |
-| DELETE | `/stream/<camera_id>` | Remove a stopped camera |
-| GET | `/alerts` | Alert history (`limit`, `risk_level`) |
-| POST | `/alerts/<id>/acknowledge` | Acknowledge one alert |
-| POST | `/alerts/acknowledge-all` | Acknowledge all alerts |
-| POST | `/test-alert` | Create a demo alert (`?risk_level=WARNING` or `HIGH RISK`) |
-| GET | `/analytics` | Analytics history and summary (`camera_id`, `limit` up to 1000) |
-| GET | `/outputs/<filename>` | Download a processed video |
-
-Example: register and start a webcam
-
-```bash
-curl -X POST http://localhost:5000/stream/register \
-  -H "Content-Type: application/json" \
-  -d '{"camera_id":"CAM-FRONT","source_url":0,"source_type":"webcam","process_every_n":3}'
-
-curl -X POST http://localhost:5000/stream/start \
-  -H "Content-Type: application/json" \
-  -d '{"camera_id":"CAM-FRONT"}'
-```
-
-### WebSocket (Socket.IO, namespace `/dashboard`)
-
-| Event | Payload |
-|-------|---------|
-| `dashboard_update` | Latest metrics and history for a camera |
-| `live_frame` | `camera_id` and base64 JPEG of the annotated frame |
-| `new_alert` | Newly created alert |
-| `processing_complete` | A video source has finished |
-
----
-
-## ⚙ Configuration
-
-| Setting | Location | Default |
-|---------|----------|---------|
-| Frame sample rate for uploaded videos | `backend/app/core/settings.py` (`FRAME_SAMPLE_RATE`) | every 15th frame |
-| Frames processed per camera stream | `process_every_n` when registering | every 3rd frame |
-| Upload size limit | `settings.py` (`MAX_CONTENT_LENGTH`) | 200 MB |
-| Alert cooldown | `streaming/frame_processor.py` (`ALERT_COOLDOWN_SECONDS`) | 30 s |
-| Detection confidence | `services/detection_service.py` | 0.50 |
-| Density thresholds | `services/density_service.py` | 10 / 25 |
-| Motion thresholds | `services/motion_service.py` | 1.5 / 4.0 |
-| Database file | `settings.py` (`DB_PATH`) | `backend/app/database/stampede.db` |
-
----
-
-## 🧪 Testing and Results
-
-Functional testing used 80 processing runs between 24 July and 19 September 2026 on a laptop (Intel i5-12450HX, 16 GB RAM, Windows), covering uploads, webcam, RTSP and video-file cameras. The densest test footage showed 13 to 27 people per frame.
-
-No labelled dataset was used, so **accuracy, false-alert rate and missed-event rate have not been measured**. See Limitations.
-
-Manual test scripts are in `backend/tests/` (for example `test_detection.py` and `test_annotation.py`). Note that `backend/test_webcam.py` uses `cv2.imshow`, which needs the non-headless `opencv-python` package rather than `opencv-python-headless`.
-
----
-
-## ⚠ Limitations
-
-- Density is measured in image space, so camera angle and perspective affect it
-- Thresholds are manual and need calibration for each camera view
-- The motion score is a global average; it cannot separate crowd movement from vehicles or camera shake, and it depends on the frame-sampling interval
-- YOLOv8n can miss small, distant or heavily occluded people
-- A dense but stationary crowd (HIGH density, LOW motion) is classified NORMAL
-- Risk is evaluated per frame with no temporal smoothing
-- The camera registry is in memory and resets when the backend restarts
-
----
-
-## 🔒 Privacy and Ethics
-
-- No facial recognition
-- No identity tracking
-- No personal information collected
-- Crowd-level analysis only
-
-The system supports human operators and does not replace them.
-
----
-
-## 📈 Future Work
-
-- Calibrate thresholds and evaluate on public crowd datasets (UMN, PETS2009, UCSD, ShanghaiTech) with MAE for counting and precision, recall and F1 for risk
-- Flow direction, divergence and turbulence analysis
-- Temporal smoothing, then LSTM or GRU risk models compared against the rule baseline
-- Person tracking (ByteTrack)
-- Heatmap overlay integration
-- Perspective-aware density zones and per-zone risk
-- Persistent camera registry, authentication and role-based access
-- SMS and email alerts, mobile app
-- Edge deployment (Jetson, Raspberry Pi) and cloud deployment
-
----
-
-## 👥 Team
-
-| Member | Responsibility |
-|--------|----------------|
-| **Nisha** | AI detection: YOLOv8 integration, person detection, density estimation, annotation, stream service |
-| **Sonia** | Motion analysis: optical flow, motion scoring, risk classification |
-| **Rishika** | Backend: Flask APIs, database, streaming, WebSocket service, pipeline integration |
-| **Srutilekha** | Frontend dashboard: live monitoring, alerts, analytics, camera management |
-
----
-
-## 🤝 Contributing
-
-Each team member works on an independent branch.
-
-```
-main
-ai-detection
-motion-analysis
-backend-api
-frontend-dashboard
-```
-
-Open a Pull Request before merging into `main`.
-
----
-
-## 📄 License
-
-Developed for educational and research purposes under the MIT License.
-
----
-
-## ⭐ Acknowledgements
-
-- Ultralytics YOLOv8
-- OpenCV
-- Flask and Flask-SocketIO
-- React and Vite
-- COCO Dataset
-
----
-
-## 📬 Contact
-
-Engineering Final Year Project: **Early Stampede Risk Detection System**
-
-For questions or contributions, please open an Issue or Pull Request on GitHub.
+### Acknowledgments & License
+- Built upon foundational crowd monitoring concepts from `early-stampede-risk-detection`, substantially re-architected with FastAPI async streaming, persistent multi-object tracking, scene-adaptive $Z$-scores, 4-factor uncertainty quantification, closed-form counterfactuals, and a 9-page React + Three.js interface.
+- Released under the **MIT License**.

@@ -1,11 +1,10 @@
 /* =========================================================
-   CAMERA MANAGEMENT
+   CAMERA MANAGEMENT (EDITORIAL WARM LIGHT THEME)
    ========================================================= */
 
 .camera-management {
     width: 100%;
 }
-
 
 /* =========================================================
    TOP ACTION BUTTONS
@@ -17,13 +16,13 @@
     justify-content: center;
     gap: 0.5rem;
 
-    min-height: 40px;
-    padding: 0.6rem 1rem;
+    min-height: 38px;
+    padding: 0.5rem 1rem;
 
-    border-radius: 9px;
+    border-radius: 8px;
     border: 1px solid transparent;
 
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     font-weight: 650;
 
     cursor: pointer;
@@ -49,109 +48,95 @@
     cursor: not-allowed;
 }
 
-
 /* =========================================================
    REFRESH / CANCEL
    ========================================================= */
 
 .camera-management .camera-button-refresh {
-    background: #181818;
-    border-color: #343434;
-    color: #e5e7eb;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    color: #010101;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .camera-management .camera-button-refresh:hover:not(:disabled) {
-    background: #242424;
-    border-color: #454545;
-    color: #ffffff;
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    background: var(--elevated);
+    border-color: #D0CAC0;
+    color: #010101;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
-
 
 /* =========================================================
    ADD / REGISTER CAMERA
    ========================================================= */
 
 .camera-management .camera-button-add {
-    background: #e0c000;
-    border-color: #e0c000;
-    color: #111111;
-
-    box-shadow: 0 4px 14px rgba(224, 192, 0, 0.18);
+    background: #010101;
+    border-color: #010101;
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 .camera-management .camera-button-add:hover:not(:disabled) {
-    background: #f0cf00;
-    border-color: #f0cf00;
-    color: #111111;
-
-    box-shadow: 0 6px 20px rgba(224, 192, 0, 0.28);
+    background: #262626;
+    border-color: #262626;
+    color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
 }
-
 
 /* =========================================================
    START - SOLID GREEN
    ========================================================= */
 
 .camera-management .camera-button-start {
-    background: #16a34a;
-    border-color: #16a34a;
+    background: var(--risk-low);
+    border-color: var(--risk-low);
     color: #ffffff;
-
-    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.2);
 }
 
 .camera-management .camera-button-start:hover:not(:disabled) {
-    background: #22c55e;
-    border-color: #22c55e;
+    background: #047857;
+    border-color: #047857;
     color: #ffffff;
-
-    box-shadow: 0 6px 18px rgba(34, 197, 94, 0.28);
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);
 }
-
 
 /* =========================================================
    STOP - SOLID AMBER
    ========================================================= */
 
 .camera-management .camera-button-stop {
-    background: #d97706;
-    border-color: #d97706;
+    background: var(--risk-moderate);
+    border-color: var(--risk-moderate);
     color: #ffffff;
-
-    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.18);
+    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.2);
 }
 
 .camera-management .camera-button-stop:hover:not(:disabled) {
-    background: #f59e0b;
-    border-color: #f59e0b;
+    background: #b45309;
+    border-color: #b45309;
     color: #ffffff;
-
-    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+    box-shadow: 0 4px 14px rgba(217, 119, 6, 0.3);
 }
-
 
 /* =========================================================
    REMOVE - SOLID RED
    ========================================================= */
 
 .camera-management .camera-button-remove {
-    background: #dc2626;
-    border-color: #dc2626;
+    background: var(--red-accent);
+    border-color: var(--red-accent);
     color: #ffffff;
-
-    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.18);
+    box-shadow: 0 2px 8px rgba(234, 42, 16, 0.2);
 }
 
 .camera-management .camera-button-remove:hover:not(:disabled) {
-    background: #ef4444;
-    border-color: #ef4444;
+    background: #d1240d;
+    border-color: #d1240d;
     color: #ffffff;
-
-    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.28);
+    box-shadow: 0 4px 14px rgba(234, 42, 16, 0.3);
 }
-
 
 /* =========================================================
    BUTTON ICONS
@@ -161,22 +146,19 @@
     flex-shrink: 0;
 }
 
-
 /* =========================================================
    REGISTER CAMERA FORM
    ========================================================= */
 
 .camera-management .camera-form-panel {
     margin-bottom: 2rem;
-    padding: 1.75rem;
+    padding: 1.5rem;
 
-    background: #1b1b1b;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 12px;
 
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 18px;
-
-    box-shadow:
-        0 8px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-card);
 }
 
 .camera-management .camera-form-title {
@@ -184,24 +166,24 @@
     align-items: center;
     gap: 0.65rem;
 
-    margin: 0 0 1.5rem 0;
+    margin: 0 0 1.25rem 0;
 
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #f8fafc;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #010101;
+    letter-spacing: -0.02em;
 }
 
 .camera-management .camera-form-title::before {
     content: "";
 
     width: 4px;
-    height: 24px;
+    height: 20px;
 
     border-radius: 4px;
 
-    background: #e0c000;
+    background: var(--red-accent);
 }
-
 
 /* =========================================================
    FORM GRID
@@ -215,7 +197,6 @@
 
     gap: 1.25rem;
 }
-
 
 /* =========================================================
    FORM FIELD
@@ -231,20 +212,18 @@
     grid-column: span 2;
 }
 
-
 /* =========================================================
    FORM LABELS
    ========================================================= */
 
 .camera-management .camera-form-label {
-    color: #cbd5e1;
+    color: var(--text-secondary);
 
     font-size: 0.82rem;
     font-weight: 600;
 
     letter-spacing: 0.01em;
 }
-
 
 /* =========================================================
    FORM INPUTS
@@ -255,17 +234,17 @@
     width: 100%;
     box-sizing: border-box;
 
-    min-height: 42px;
+    min-height: 40px;
 
-    padding: 0.65rem 0.8rem;
+    padding: 0.55rem 0.85rem;
 
-    border: 1px solid #3a3a3a;
-    border-radius: 9px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
 
-    background: #111111;
-    color: #f8fafc;
+    background: #FFFFFF;
+    color: #010101;
 
-    font-size: 0.9rem;
+    font-size: 0.88rem;
 
     outline: none;
 
@@ -276,26 +255,25 @@
 }
 
 .camera-management .camera-form-input::placeholder {
-    color: #6b7280;
+    color: var(--text-muted);
 }
 
 .camera-management .camera-form-input:hover,
 .camera-management .camera-form-select:hover {
-    border-color: #505050;
+    border-color: #BFB8AD;
 }
 
 .camera-management .camera-form-input:focus,
 .camera-management .camera-form-select:focus {
-    border-color: #e0c000;
+    border-color: var(--red-accent);
 
     box-shadow:
-        0 0 0 3px rgba(224, 192, 0, 0.1);
+        0 0 0 3px rgba(234, 42, 16, 0.1);
 }
 
 .camera-management .camera-form-select {
     cursor: pointer;
 }
-
 
 /* =========================================================
    FORM ACTIONS
@@ -309,7 +287,6 @@
     margin-top: 1.5rem;
 }
 
-
 /* =========================================================
    CAMERA CARDS
    ========================================================= */
@@ -317,12 +294,14 @@
 .camera-management .camera-card {
     position: relative;
 
-    padding: 1.5rem;
+    padding: 1.25rem;
 
-    background: #1b1b1b;
+    background: #FFFFFF;
 
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: var(--shadow-card);
 
     transition:
         border-color 0.2s ease,
@@ -331,14 +310,12 @@
 }
 
 .camera-management .camera-card:hover {
-    border-color: rgba(255, 255, 255, 0.16);
+    border-color: #BFB8AD;
 
-    box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-hover);
 
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 }
-
 
 /* =========================================================
    CAMERA CARD ACTIONS
@@ -348,90 +325,4 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.65rem;
-
-    margin-top: 1.5rem;
-}
-
-
-/* =========================================================
-   STATUS BADGES
-   ========================================================= */
-
-.camera-management .status-running {
-    display: inline-flex;
-    align-items: center;
-
-    padding: 0.3rem 0.65rem;
-
-    border-radius: 999px;
-
-    background: rgba(34, 197, 94, 0.12);
-    color: #4ade80;
-
-    font-size: 0.75rem;
-    font-weight: 700;
-
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.camera-management .status-stopped {
-    display: inline-flex;
-    align-items: center;
-
-    padding: 0.3rem 0.65rem;
-
-    border-radius: 999px;
-
-    background: rgba(148, 163, 184, 0.1);
-    color: #94a3b8;
-
-    font-size: 0.75rem;
-    font-weight: 700;
-
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.camera-management .status-error {
-    display: inline-flex;
-    align-items: center;
-
-    padding: 0.3rem 0.65rem;
-
-    border-radius: 999px;
-
-    background: rgba(239, 68, 68, 0.12);
-    color: #f87171;
-
-    font-size: 0.75rem;
-    font-weight: 700;
-
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media (max-width: 700px) {
-
-    .camera-management .camera-form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .camera-management .camera-form-field-wide {
-        grid-column: span 1;
-    }
-
-    .camera-management .camera-form-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .camera-management .camera-form-actions .camera-button {
-        width: 100%;
-    }
 }
